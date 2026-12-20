@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Online stores and store management systems for Egyptian clothing brands. Clear scope, milestone payments, ownership and post-launch support.">
+  <meta property="og:title" content="Amr Hendawy | Online stores for Egyptian clothing brands">
+  <meta property="og:description" content="A better way to sell, manage products and handle orders. Built for Egyptian clothing brands.">
+  <title>Amr Hendawy | Online stores for Egyptian clothing brands</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f3eb;
+      --paper-2: #efeee5;
+      --white: #fffefa;
+      --ink: #252820;
+      --muted: #686b60;
+      --faint: #8e9085;
+      --line: #dcd9ce;
+      --green: #315744;
+      --green-dark: #203d30;
+      --green-soft: #e3e9df;
+      --gold: #b28a49;
+      --gold-soft: #eee5d2;
+      --rust: #b96d4d;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
+    .topbar { position: relative; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(246,243,235,.94); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 76px; }
+    .identity { display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
+    .identity strong { font-size: 15px; font-weight: 700; letter-spacing: -.04em; }
+    .identity span { color: var(--muted); font-size: 10px; letter-spacing: .105em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #5e6258; font-size: 12px; }
+    .nav-links a { position: relative; padding: 9px 0; }
+    .nav-links a::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--gold); content: ''; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-end { display: flex; align-items: center; gap: 22px; }
+    .location { color: var(--muted); font-size: 11px; }
+    .lang-switch { border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--green-dark); padding: 8px 11px; cursor: pointer; font-size: 11px; transition: background .2s ease, border-color .2s ease; }
+    .lang-switch:hover { background: var(--green-soft); border-color: #b9c6b8; }
+
+    .hero { padding: 82px 0 42px; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { width: 27px; height: 1px; background: var(--gold); content: ''; }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 58px; margin-top: 25px; }
+    h1 { max-width: 580px; margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: clamp(54px, 6.4vw, 82px); line-height: .96; font-weight: 400; letter-spacing: -.045em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy > p { max-width: 475px; margin: 23px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--green-dark); font-size: 12px; font-weight: 600; }
+    .hero-note svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+    /* A product-interface composition, not a fictional client screenshot. */
+    .visual-wrap { min-width: 0; }
+    .visual-cap { display: flex; justify-content: space-between; gap: 15px; margin: 0 1px 10px; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .visual-stage { position: relative; min-height: 435px; padding: 23px; background: #eae8dd; overflow: hidden; }
+    .visual-stage::before { position: absolute; top: -90px; right: -100px; width: 290px; height: 290px; border: 1px solid rgba(178,138,73,.22); border-radius: 50%; content: ''; }
+    .store-window { position: relative; z-index: 1; width: 78%; background: var(--white); box-shadow: 0 15px 38px rgba(39,44,35,.09); }
+    .window-bar { display: flex; align-items: center; gap: 5px; height: 25px; padding: 0 10px; border-bottom: 1px solid #e9e8df; }
+    .window-bar i { width: 5px; height: 5px; border-radius: 50%; background: #c9c7bc; }
+    .window-bar span { width: 36%; height: 7px; margin: 0 auto; border-radius: 5px; background: #f0efe8; }
+    .store-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 15px; border-bottom: 1px solid #eeede6; }
+    .store-brand { font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .store-menu { color: #74766e; font-size: 6px; letter-spacing: .08em; }
+    .store-hero { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 190px; background: #e9e6dc; }
+    .store-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 19px; }
+    .store-copy small { color: #7b7d72; font-size: 6px; letter-spacing: .13em; }
+    .store-copy strong { max-width: 160px; margin-top: 12px; font-family: Georgia, serif; font-size: 28px; line-height: 1; font-weight: 400; letter-spacing: -.05em; }
+    .store-copy span { margin-top: 11px; color: #77796f; font-size: 7px; }
+    .store-copy b { margin-top: 15px; padding-bottom: 3px; border-bottom: 1px solid var(--green); color: var(--green); font-size: 6px; letter-spacing: .08em; }
+    .fashion-art { position: relative; overflow: hidden; background: #d5d0c1; }
+    .fashion-art::before { position: absolute; bottom: 15px; left: 50%; width: 104px; height: 147px; border-radius: 10px 10px 4px 4px; background: linear-gradient(110deg,#8a8b7d,#b6b29f 50%,#777c6d); content: ''; transform: translateX(-50%); clip-path: polygon(27% 0,42% 0,50% 8%,58% 0,73% 0,100% 22%,82% 39%,74% 30%,74% 100%,26% 100%,26% 30%,18% 39%,0 22%); }
+    .fashion-art::after { position: absolute; top: 23px; left: 50%; width: 61px; height: 61px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; content: ''; transform: translateX(-50%); }
+    .product-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; padding: 10px; }
+    .product-tile { position: relative; min-height: 72px; background: #f0eee7; overflow: hidden; }
+    .product-tile::before { position: absolute; top: 12px; left: 50%; width: 30px; height: 43px; background: #9c9b8c; content: ''; transform: translateX(-50%); clip-path: polygon(27% 0,43% 0,50% 9%,57% 0,73% 0,100% 20%,83% 37%,74% 29%,74% 100%,26% 100%,26% 29%,17% 37%,0 20%); }
+    .product-tile:nth-child(2)::before { background: #b5a58a; }
+    .product-tile:nth-child(3)::before { background: #737d70; }
+    .admin-window { position: absolute; z-index: 2; right: 16px; bottom: 24px; width: 47%; background: var(--white); box-shadow: 0 18px 42px rgba(39,44,35,.14); }
+    .admin-head { display: flex; justify-content: space-between; padding: 12px 13px; border-bottom: 1px solid #eae9e2; font-size: 8px; font-weight: 700; }
+    .admin-head small { color: #83857a; font-size: 6px; font-weight: 400; }
+    .admin-body { padding: 12px; }
+    .admin-caption { color: #898b80; font-size: 6px; letter-spacing: .1em; text-transform: uppercase; }
+    .admin-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    .admin-kpi { padding: 9px; background: #f5f4ee; }
+    .admin-kpi span { display: block; color: #898b80; font-size: 6px; }
+    .admin-kpi b { display: block; margin-top: 5px; color: var(--green-dark); font-size: 14px; }
+    .admin-row { display: grid; grid-template-columns: 1fr .6fr .45fr; gap: 5px; padding: 8px 2px; border-bottom: 1px solid #efeee8; color: #6e7167; font-size: 6px; }
+    .admin-row b { color: #3d443b; font-weight: 600; }
+    .visual-caption-bottom { position: absolute; bottom: 8px; left: 23px; color: #73766c; font-size: 8px; letter-spacing: .04em; text-transform: uppercase; }
+
+    .proof-band { padding: 27px 0 31px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .proof-intro { margin-bottom: 18px; color: var(--muted); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+    .proof { display: grid; grid-template-columns: 105px 1fr; align-items: center; gap: 18px; }
+    .proof-number { color: var(--green); font-size: 54px; line-height: .95; font-weight: 600; letter-spacing: -.08em; }
+    .proof-copy strong { display: block; max-width: 370px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+    .proof-copy span { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .source-note { margin-top: 20px; color: var(--faint); font-size: 9px; line-height: 1.6; }
+    .source-note a { text-decoration: underline; text-underline-offset: 2px; }
+
+    .section { padding: 92px 0; }
+    .section-head { display: grid; grid-template-columns: .9fr 1.1fr; align-items: end; gap: 50px; margin-bottom: 39px; }
+    .section-label { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 14px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: clamp(40px, 4.8vw, 60px); line-height: .99; font-weight: 400; letter-spacing: -.04em; }
+    .section-head > p { max-width: 470px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .friction-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; border-top: 1px solid var(--line); }
+    .friction { padding: 21px 0 0; }
+    .friction small { display: block; margin-bottom: 14px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+    .friction h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.04em; }
+    .friction p { max-width: 310px; margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+    .solution { background: var(--green-dark); color: #f5f3eb; }
+    .solution .section-label { color: #d8bd85; }
+    .solution .section-head > p { color: #c5cdc2; }
+    .solution h2 em { color: #d5b36d; font-style: normal; }
+    .solution-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 64px; align-items: start; }
+    .solution-intro { position: sticky; top: 25px; }
+    .solution-intro p { max-width: 340px; color: #c5cdc2; font-size: 13px; line-height: 1.8; }
+    .solution-list { border-top: 1px solid rgba(255,255,255,.2); }
+    .solution-item { display: grid; grid-template-columns: 48px 1fr; gap: 18px; padding: 23px 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .solution-item .num { color: #d5b36d; font-size: 11px; }
+    .solution-item h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.03em; }
+    .solution-item p { max-width: 590px; margin: 8px 0 0; color: #c5cdc2; font-size: 12px; line-height: 1.75; }
+    .solution-item ul { display: flex; flex-wrap: wrap; gap: 7px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: #e6e5db; font-size: 10px; }
+    .solution-item li::before { display: inline-block; width: 5px; height: 5px; margin: 0 8px 1px 0; border-radius: 50%; background: #d5b36d; content: ''; }
+
+    .difference { padding-top: 96px; }
+    .difference-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 70px; }
+    .difference-intro p { max-width: 360px; margin-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .difference-list { border-top: 1px solid var(--line); }
+    .difference-row { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .difference-row h3 { margin: 0; font-size: 14px; font-weight: 600; }
+    .difference-row p { max-width: 530px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+    .terms { background: var(--paper-2); }
+    .terms-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 68px; }
+    .terms-intro p { max-width: 350px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .terms-list { border-top: 1px solid #d7d5ca; }
+    .term { display: grid; grid-template-columns: 42px 1fr; gap: 17px; padding: 20px 0; border-bottom: 1px solid #d7d5ca; }
+    .term-number { color: var(--gold); font-size: 11px; font-weight: 700; }
+    .term h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .term p { max-width: 560px; margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .refund-note { display: grid; grid-template-columns: 150px 1fr; gap: 24px; margin-top: 27px; padding-top: 20px; border-top: 1px solid #c9c5b8; }
+    .refund-note strong { color: var(--green-dark); font-size: 12px; }
+    .refund-note p { max-width: 600px; margin: 0; color: #53584e; font-size: 12px; line-height: 1.75; }
+
+    .aftercare { padding: 95px 0; }
+    .aftercare-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; }
+    .aftercare-copy p { max-width: 390px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .aftercare-features { border-top: 1px solid var(--line); }
+    .aftercare-feature { display: grid; grid-template-columns: 175px 1fr; gap: 25px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .aftercare-feature strong { font-size: 13px; font-weight: 600; }
+    .aftercare-feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .timeline-note { display: flex; align-items: flex-start; gap: 14px; margin-top: 28px; padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .timeline-note b { color: var(--green-dark); white-space: nowrap; }
+
+    footer { padding: 24px 0 27px; border-top: 1px solid var(--line); }
+    .footer { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
+    .footer strong { color: var(--ink); font-weight: 600; }
+
+    [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.65,.3,1); }
+    [data-reveal].visible { opacity: 1; transform: translateY(0); }
+    .friction:nth-child(2), .solution-item:nth-child(2), .term:nth-child(2) { transition-delay: .07s; }
+    .friction:nth-child(3), .solution-item:nth-child(3), .term:nth-child(3) { transition-delay: .14s; }
+    .visual-stage { transition: transform .55s ease; }
+    .visual-wrap:hover .visual-stage { transform: translateY(-3px); }
+
+    html[dir="rtl"] body { font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif; }
+    html[dir="rtl"] h1, html[dir="rtl"] h2 { font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif; font-weight: 600; letter-spacing: 0; }
+    /* Arabic needs more vertical room for joined letterforms and their dots. */
+    html[dir="rtl"] h1 {
+      font-size: clamp(44px, 5.3vw, 68px);
+      line-height: 1.5;
+      letter-spacing: normal;
+      word-spacing: .02em;
+      padding-block: .08em .15em;
+    }
+    html[dir="rtl"] h2 { line-height: 1.3; }
+    html[dir="rtl"] .eyebrow::before { order: 2; }
+    html[dir="rtl"] .nav-links a::after { transform-origin: right; }
+    html[dir="rtl"] .store-copy { text-align: right; align-items: flex-end; }
+    html[dir="rtl"] .proof-number { letter-spacing: -.04em; }
+    html[dir="rtl"] .solution-item li::before { margin: 0 0 1px 8px; }
+    html[dir="rtl"] .visual-caption-bottom { right: 23px; left: auto; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-copy { max-width: 720px; }
+      .visual-wrap { max-width: 730px; }
+      .section-head, .solution-layout, .difference-grid, .terms-grid, .aftercare-grid { grid-template-columns: 1fr; gap: 24px; }
+      .solution-intro { position: static; }
+      .difference-grid, .terms-grid, .aftercare-grid { gap: 34px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 38px)); }
+      .nav { min-height: 68px; gap: 12px; }
+      .identity { min-width: 0; }
+      .identity strong { font-size: 13px; }
+      .identity span { font-size: 8px; }
+      .nav-links { display: none; }
+      .nav-end { gap: 0; }
+      .location { display: none; }
+      .hero { padding: 58px 0 32px; }
+      .hero-grid { margin-top: 19px; gap: 29px; }
+      h1 { font-size: clamp(45px, 12.8vw, 64px); }
+      .hero-copy > p { margin-top: 18px; font-size: 14px; }
+      .visual-stage { min-height: 340px; padding: 13px; }
+      .store-window { width: 86%; }
+      .store-hero { min-height: 150px; }
+      .store-copy { padding: 11px; }
+      .store-copy strong { font-size: 21px; }
+      .fashion-art::before { width: 75px; height: 112px; }
+      .fashion-art::after { top: 17px; width: 43px; height: 43px; }
+      .product-tile { min-height: 52px; }
+      .product-tile::before { top: 8px; width: 23px; height: 33px; }
+      .admin-window { right: 8px; bottom: 17px; width: 49%; }
+      .admin-head { padding: 8px; font-size: 7px; }
+      .admin-body { padding: 8px; }
+      .admin-kpi { padding: 6px; }
+      .admin-kpi b { font-size: 11px; }
+      .admin-row { padding: 6px 1px; font-size: 5px; }
+      .visual-caption-bottom { left: 13px; bottom: 4px; font-size: 6px; }
+      html[dir="rtl"] .visual-caption-bottom { right: 13px; }
+      .proof-grid { grid-template-columns: 1fr; gap: 23px; }
+      .proof { grid-template-columns: 85px 1fr; gap: 14px; }
+      .proof-number { font-size: 47px; }
+      .section { padding: 69px 0; }
+      h2 { font-size: 43px; }
+      .section-head { margin-bottom: 29px; }
+      .friction-grid { grid-template-columns: 1fr; gap: 22px; }
+      .friction { padding-top: 17px; }
+      .solution-item { grid-template-columns: 30px 1fr; gap: 12px; }
+      .difference-row { grid-template-columns: 1fr; gap: 8px; }
+      .term { grid-template-columns: 28px 1fr; gap: 12px; }
+      .refund-note { grid-template-columns: 1fr; gap: 8px; }
+      .aftercare-feature { grid-template-columns: 1fr; gap: 7px; }
+      .timeline-note { flex-direction: column; gap: 5px; }
+      .footer { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="identity" href="#top" aria-label="Amr Hendawy home">
+        <strong>Amr Hendawy</strong>
+        <span data-en="Online stores for local brands" data-ar="متاجر إلكترونية للعلامات المحلية">Online stores for local brands</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#problem" data-en="The problem" data-ar="المشكلة">The problem</a>
+        <a href="#solution" data-en="The store" data-ar="المتجر">The store</a>
+        <a href="#terms" data-en="The terms" data-ar="شروط العمل">The terms</a>
+        <a href="#aftercare" data-en="After launch" data-ar="بعد الإطلاق">After launch</a>
+      </nav>
+      <div class="nav-end">
+        <span class="location" data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</span>
+        <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="problem">
+      <div class="wrap">
+        <div class="eyebrow" data-en="For Egyptian clothing brands" data-ar="لبراندات الملابس المصرية">For Egyptian clothing brands</div>
+        <div class="hero-grid">
+          <div class="hero-copy" data-reveal>
+            <h1 data-en="Your Instagram brings the customer. Your store should take it <em>from there.</em>" data-ar="إنستجرام يجذب العميل. متجرك يجب أن يتولى <em>الباقي.</em>">Your Instagram brings the customer. Your store should take it <em>from there.</em></h1>
+            <p data-en="When product questions, sizes, stock and orders are scattered across messages, every sale takes extra work. Give customers one clear place to shop, and give your team one system to run the store." data-ar="عندما تتوزع أسئلة المنتجات والمقاسات والمخزون والطلبات بين الرسائل، تصبح كل عملية بيع عملاً إضافياً. وفّر للعملاء مكاناً واضحاً للتسوق، ولفريقك نظاماً واحداً لإدارة المتجر.">When product questions, sizes, stock and orders are scattered across messages, every sale takes extra work. Give customers one clear place to shop, and give your team one system to run the store.</p>
+            <div class="hero-note">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.2 7.3 14.3 17 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-en="Built around the way Egyptian clothing brands sell and fulfil orders." data-ar="مصمم وفق طريقة بيع وتنفيذ الطلبات لدى براندات الملابس المصرية.">Built around the way Egyptian clothing brands sell and fulfil orders.</span>
+            </div>
+          </div>
+          <div class="visual-wrap" data-reveal aria-label="Illustrative online clothing store and its management interface">
+            <div class="visual-cap"><span data-en="A connected store experience" data-ar="تجربة متجر متكاملة">A connected store experience</span><span data-en="Illustrative interface" data-ar="واجهة توضيحية">Illustrative interface</span></div>
+            <div class="visual-stage">
+              <div class="store-window">
+                <div class="window-bar"><i></i><i></i><i></i><span></span></div>
+                <div class="store-nav"><span class="store-brand">NŪR STUDIO</span><span class="store-menu">NEW IN &nbsp;&nbsp; CLOTHING &nbsp;&nbsp; ABOUT &nbsp;&nbsp; BAG (0)</span></div>
+                <div class="store-hero">
+                  <div class="store-copy"><small>THE NEW SEASON</small><strong>Made to be worn, again.</strong><span>Everyday pieces. Considered details.</span><b>EXPLORE THE COLLECTION</b></div>
+                  <div class="fashion-art"></div>
+                </div>
+                <div class="product-strip"><div class="product-tile"></div><div class="product-tile"></div><div class="product-tile"></div></div>
+              </div>
+              <div class="admin-window">
+                <div class="admin-head"><span data-en="Store management" data-ar="إدارة المتجر">Store management</span><small>PRODUCTS / ORDERS</small></div>
+                <div class="admin-body">
+                  <div class="admin-caption" data-en="Today's overview · sample data" data-ar="ملخص اليوم · بيانات تجريبية">Today's overview · sample data</div>
+                  <div class="admin-kpis"><div class="admin-kpi"><span data-en="New orders" data-ar="طلبات جديدة">New orders</span><b>18</b></div><div class="admin-kpi"><span data-en="Products" data-ar="المنتجات">Products</span><b>126</b></div></div>
+                  <div class="admin-row"><b>ORDER</b><b>STATUS</b><b>TOTAL</b></div>
+                  <div class="admin-row"><span>#2081</span><span>New</span><span>EGP 1,450</span></div>
+                  <div class="admin-row"><span>#2080</span><span>Confirmed</span><span>EGP 890</span></div>
+                  <div class="admin-row"><span>#2079</span><span>Shipped</span><span>EGP 2,100</span></div>
+                </div>
+              </div>
+              <div class="visual-caption-bottom" data-en="Concept interface, not a previous client project" data-ar="واجهة تصورية وليست مشروعاً سابقاً لعميل">Concept interface, not a previous client project</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-label="Egypt online shopping research">
+      <div class="wrap">
+        <div class="proof-intro" data-en="The national average hides a stronger upper-income segment" data-ar="المتوسط العام يخفي اختلافاً واضحاً لدى فئة الدخل المرتفع">The national average hides a stronger upper-income segment</div>
+        <div class="proof-grid">
+          <div class="proof" data-reveal>
+            <div class="proof-number">12%</div>
+            <div class="proof-copy"><strong data-en="of people surveyed in Egypt had shopped online in the previous six months." data-ar="من المشاركين في الدراسة بمصر اشتروا عبر الإنترنت خلال الأشهر الستة السابقة.">of people surveyed in Egypt had shopped online in the previous six months.</strong><span data-en="Ipsos, Spotlight Egypt: Shopper Behaviour &amp; Attitudes, January 2025." data-ar="Ipsos، دراسة سلوك واتجاهات المتسوقين في مصر، يناير 2025.">Ipsos, Spotlight Egypt: Shopper Behaviour &amp; Attitudes, January 2025.</span></div>
+          </div>
+          <div class="proof" data-reveal>
+            <div class="proof-number">35%</div>
+            <div class="proof-copy"><strong data-en="of respondents in the upper-income group had also shopped online in the previous six months." data-ar="من المشاركين ضمن فئة الدخل المرتفع اشتروا أيضاً عبر الإنترنت خلال الأشهر الستة السابقة.">of respondents in the upper-income group had also shopped online in the previous six months.</strong><span data-en="Nearly three times the overall share in the same study." data-ar="ما يقارب ثلاثة أضعاف النسبة العامة في الدراسة نفسها.">Nearly three times the overall share in the same study.</span></div>
+          </div>
+        </div>
+        <div class="source-note"><span data-en="Source: " data-ar="المصدر: ">Source: </span><a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2025-01/Spotlight%20Egypt%20-%20Shopper%20Behaviour%20%26amp%3B%20Attitudes.pdf" target="_blank" rel="noopener">Ipsos, January 2025, page 23</a>. <span data-en="National survey of 1,020 adults. Ipsos reports income groups, not a specific Class A category. The figures cover shopping across categories, not clothing purchases alone." data-ar="مسح وطني شمل 1,020 شخصاً بالغاً. يستخدم التقرير فئات الدخل ولا يحدد فئة Class A بشكل مستقل. وتشمل الأرقام التسوق في مختلف القطاعات، وليس شراء الملابس فقط.">National survey of 1,020 adults. Ipsos reports income groups, not a specific Class A category. The figures cover shopping across categories, not clothing purchases alone.</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div><div class="section-label" data-en="Where the work gets stuck" data-ar="أين تتعطل العملية">Where the work gets stuck</div><h2 data-en="A message thread is not a store operation." data-ar="المحادثات ليست نظاماً لإدارة المتجر.">A message thread is not a store operation.</h2></div>
+          <p data-en="For brands selling to higher-income shoppers, the Ipsos figures point to a more active online-shopping segment. A dedicated store gives those customers a direct place to browse and order, while giving your team a structured way to manage the work." data-ar="بالنسبة إلى العلامات التي تستهدف أصحاب الدخول المرتفعة، تشير أرقام Ipsos إلى نشاط أكبر في الشراء عبر الإنترنت داخل هذه الفئة. يمنح المتجر الإلكتروني هؤلاء العملاء مكاناً مباشراً لتصفح المنتجات والطلب، ويوفر لفريقك طريقة منظمة لإدارة العمليات.">For brands selling to higher-income shoppers, the Ipsos figures point to a more active online-shopping segment. A dedicated store gives those customers a direct place to browse and order, while giving your team a structured way to manage the work.</p>
+        </div>
+        <div class="friction-grid">
+          <article class="friction" data-reveal><small>01</small><h3 data-en="The same questions, all day" data-ar="الأسئلة نفسها طوال اليوم">The same questions, all day</h3><p data-en="Customers ask about size availability, colours, measurements and delivery. Your team answers one conversation at a time." data-ar="يسأل العملاء عن المقاسات المتاحة والألوان والقياسات والتوصيل. ويرد فريقك على كل محادثة بشكل منفصل.">Customers ask about size availability, colours, measurements and delivery. Your team answers one conversation at a time.</p></article>
+          <article class="friction" data-reveal><small>02</small><h3 data-en="Stock is difficult to keep in sync" data-ar="صعوبة متابعة المخزون">Stock is difficult to keep in sync</h3><p data-en="A size sells in-store while the same item is still shown as available online. Manual updates leave room for avoidable order problems." data-ar="قد يُباع مقاس في الفرع بينما يظل ظاهراً كمتاح على الإنترنت. التحديث اليدوي يترك مجالاً لمشكلات يمكن تجنبها.">A size sells in-store while the same item is still shown as available online. Manual updates leave room for avoidable order problems.</p></article>
+          <article class="friction" data-reveal><small>03</small><h3 data-en="Orders need a clear next step" data-ar="كل طلب يحتاج إلى خطوة تالية واضحة">Orders need a clear next step</h3><p data-en="New, confirmed, packed, shipped, delivered or returned. Without one view, follow-up depends on memory and manual checking." data-ar="جديد، مؤكد، قيد التجهيز، تم شحنه، تم تسليمه أو مرتجع. من دون شاشة موحدة، تعتمد المتابعة على الذاكرة والمراجعة اليدوية.">New, confirmed, packed, shipped, delivered or returned. Without one view, follow-up depends on memory and manual checking.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solution" id="solution">
+      <div class="wrap solution-layout">
+        <div class="solution-intro" data-reveal>
+          <div class="section-label" data-en="What we build" data-ar="ما الذي سنبنيه">What we build</div>
+          <h2 data-en="A proper online store. And the tools to <em>run it.</em>" data-ar="متجر إلكتروني متكامل. وأدوات تساعدك على <em>إدارته.</em>">A proper online store. And the tools to <em>run it.</em></h2>
+          <p data-en="A branded shopping experience connected to a practical control panel, designed around the products and order process of a clothing business." data-ar="تجربة تسوق تحمل هوية علامتك التجارية، مرتبطة بلوحة تحكم عملية ومصممة وفق طبيعة المنتجات والطلبات في نشاط الملابس.">A branded shopping experience connected to a practical control panel, designed around the products and order process of a clothing business.</p>
+        </div>
+        <div class="solution-list">
+          <article class="solution-item" data-reveal><div class="num">01</div><div><h3 data-en="A storefront that makes shopping clear" data-ar="واجهة متجر تجعل التسوق واضحاً">A storefront that makes shopping clear</h3><p data-en="A fast, mobile-first website shaped around your brand, with the information customers need before they order." data-ar="موقع سريع ومصمم للهاتف ويحمل هوية علامتك التجارية، مع المعلومات التي يحتاجها العميل قبل الطلب.">A fast, mobile-first website shaped around your brand, with the information customers need before they order.</p><ul><li data-en="Collections and product pages" data-ar="المجموعات وصفحات المنتجات">Collections and product pages</li><li data-en="Size and fit information" data-ar="دليل المقاسات والملاءمة">Size and fit information</li><li data-en="Colour and size variants" data-ar="خيارات الألوان والمقاسات">Colour and size variants</li><li data-en="Arabic and English, if required" data-ar="العربية والإنجليزية عند الحاجة">Arabic and English, if required</li></ul></div></article>
+          <article class="solution-item" data-reveal><div class="num">02</div><div><h3 data-en="A control panel your team can use" data-ar="لوحة تحكم يستطيع فريقك استخدامها">A control panel your team can use</h3><p data-en="Manage the everyday work without asking a developer to make routine changes." data-ar="أدر العمل اليومي من دون الحاجة إلى مطور لإجراء التعديلات المعتادة.">Manage the everyday work without asking a developer to make routine changes.</p><ul><li data-en="Add and edit products" data-ar="إضافة المنتجات وتعديلها">Add and edit products</li><li data-en="Update prices, photos and stock" data-ar="تحديث الأسعار والصور والمخزون">Update prices, photos and stock</li><li data-en="Manage orders and statuses" data-ar="إدارة الطلبات وحالاتها">Manage orders and statuses</li><li data-en="Manage offers and basic content" data-ar="إدارة العروض والمحتوى الأساسي">Manage offers and basic content</li></ul></div></article>
+          <article class="solution-item" data-reveal><div class="num">03</div><div><h3 data-en="Checkout and fulfilment that fit Egypt" data-ar="الدفع وتنفيذ الطلبات بما يناسب مصر">Checkout and fulfilment that fit Egypt</h3><p data-en="The order flow is planned around your customers, delivery model and the integrations agreed in the project scope." data-ar="يتم تخطيط مسار الطلب وفق عملائك وطريقة التوصيل والتكاملات المتفق عليها في نطاق المشروع.">The order flow is planned around your customers, delivery model and the integrations agreed in the project scope.</p><ul><li data-en="Cash on delivery workflow" data-ar="مسار الدفع عند الاستلام">Cash on delivery workflow</li><li data-en="Payment gateway, where required" data-ar="بوابة دفع عند الحاجة">Payment gateway, where required</li><li data-en="Delivery zones and fees" data-ar="مناطق التوصيل ورسومه">Delivery zones and fees</li><li data-en="Order confirmations and notifications" data-ar="تأكيدات الطلب والإشعارات">Order confirmations and notifications</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section difference" id="difference">
+      <div class="wrap difference-grid">
+        <div class="difference-intro" data-reveal><div class="section-label" data-en="A direct working relationship" data-ar="تعاون مباشر ومسؤولية واضحة">A direct working relationship</div><h2 data-en="The person building the store is accountable for it." data-ar="الشخص الذي يبني المتجر هو المسؤول عن تنفيذه.">The person building the store is accountable for it.</h2><p data-en="You work directly with the developer responsible for the build. Questions, decisions and technical details do not have to pass through an account manager or another intermediary." data-ar="تتواصل مباشرة مع المطور المسؤول عن التنفيذ. لا تحتاج الأسئلة والقرارات والتفاصيل التقنية إلى المرور عبر مدير حسابات أو وسيط آخر.">You work directly with the developer responsible for the build. Questions, decisions and technical details do not have to pass through an account manager or another intermediary.</p></div>
+        <div class="difference-list">
+          <article class="difference-row" data-reveal><h3 data-en="Direct communication" data-ar="تواصل مباشر">Direct communication</h3><p data-en="You speak to the person responsible for the implementation, not an intermediary who has to pass technical details along." data-ar="تتحدث مع الشخص المسؤول عن التنفيذ، وليس وسيطاً ينقل التفاصيل التقنية إلى شخص آخر.">You speak to the person responsible for the implementation, not an intermediary who has to pass technical details along.</p></article>
+          <article class="difference-row" data-reveal><h3 data-en="Your scope in writing" data-ar="نطاق العمل مكتوب">Your scope in writing</h3><p data-en="The contract lists each section, feature, deliverable and acceptance condition. Both sides can see what is included and what is not." data-ar="يسرد العقد كل قسم وميزة وتسليم ومعيار قبول. ويكون واضحاً للطرفين ما يشمله المشروع وما لا يشمله.">The contract lists each section, feature, deliverable and acceptance condition. Both sides can see what is included and what is not.</p></article>
+          <article class="difference-row" data-reveal><h3 data-en="You own the store" data-ar="المتجر ملكك">You own the store</h3><p data-en="At handover, you receive the agreed source code, accounts, access credentials, documentation and the ability to manage products and orders yourself." data-ar="عند التسليم، تستلم الكود المصدري والحسابات وبيانات الدخول والتوثيق المتفق عليها، مع القدرة على إدارة المنتجات والطلبات بنفسك.">At handover, you receive the agreed source code, accounts, access credentials, documentation and the ability to manage products and orders yourself.</p></article>
+          <article class="difference-row" data-reveal><h3 data-en="No developer for routine edits" data-ar="لا تحتاج إلى مطور للتعديلات المعتادة">No developer for routine edits</h3><p data-en="Your team can add products, change prices, upload photos, update size and colour options, and manage stock through the control panel." data-ar="يستطيع فريقك إضافة المنتجات وتغيير الأسعار ورفع الصور وتحديث المقاسات والألوان وإدارة المخزون من خلال لوحة التحكم.">Your team can add products, change prices, upload photos, update size and colour options, and manage stock through the control panel.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section terms" id="terms">
+      <div class="wrap terms-grid">
+        <div class="terms-intro" data-reveal><div class="section-label" data-en="Project terms, agreed in writing" data-ar="شروط المشروع موثقة كتابياً">Project terms, agreed in writing</div><h2 data-en="Know what will be delivered, and when." data-ar="اعرف ما الذي سيتم تسليمه ومتى.">Know what will be delivered, and when.</h2><p data-en="Before development begins, the contract sets out the scope, milestones, deliverables, payment schedule and support period." data-ar="قبل بدء التطوير، يوضح العقد نطاق العمل ومراحله وتسليماته وجدول الدفعات وفترة الدعم.">Before development begins, the contract sets out the scope, milestones, deliverables, payment schedule and support period.</p></div>
+        <div class="terms-list">
+          <article class="term" data-reveal><div class="term-number">01</div><div><h3 data-en="Milestones with defined deliverables" data-ar="مراحل واضحة وتسليمات محددة">Milestones with defined deliverables</h3><p data-en="The project is divided into milestones. Each one has a defined set of deliverables, a review point and a payment amount and due date stated in the contract." data-ar="يُقسم المشروع إلى مراحل. ولكل مرحلة تسليمات محددة ونقطة للمراجعة وقيمة دفعة وموعد استحقاق موضحان في العقد.">The project is divided into milestones. Each one has a defined set of deliverables, a review point and a payment amount and due date stated in the contract.</p></div></article>
+          <article class="term" data-reveal><div class="term-number">02</div><div><h3 data-en="A detailed contract, organised by section" data-ar="عقد تفصيلي ومنظم حسب الأقسام">A detailed contract, organised by section</h3><p data-en="The contract lists the included pages and features, each deliverable, how it will be reviewed, what is outside the scope, and what the client needs to provide. Any change is documented with its effect on cost and timing." data-ar="يوضح العقد الصفحات والميزات المشمولة وكل بند مطلوب تسليمه وطريقة مراجعته وما يقع خارج نطاق العمل وما يحتاج العميل إلى توفيره. ويتم توثيق أي تغيير مع بيان أثره على التكلفة والمدة.">The contract lists the included pages and features, each deliverable, how it will be reviewed, what is outside the scope, and what the client needs to provide. Any change is documented with its effect on cost and timing.</p></div></article>
+          <article class="term" data-reveal><div class="term-number">03</div><div><h3 data-en="A realistic timeline" data-ar="جدول زمني واقعي">A realistic timeline</h3><p data-en="The delivery date is set after the scope is understood. It takes account of the required features, integrations, content and review time, rather than relying on an arbitrary promise." data-ar="يُحدد موعد التسليم بعد فهم نطاق المشروع، مع مراعاة الميزات والتكاملات والمحتوى والوقت اللازم للمراجعة، بدلاً من تقديم موعد عشوائي.">The delivery date is set after the scope is understood. It takes account of the required features, integrations, content and review time, rather than relying on an arbitrary promise.</p></div></article>
+          <div class="refund-note" data-reveal><strong data-en="Undelivered work" data-ar="الأعمال غير المسلّمة">Undelivered work</strong><p data-en="If a deliverable listed in the signed contract is not supplied, you receive a refund for that undelivered item. This commitment is written into the contract before work begins." data-ar="إذا لم يتم تسليم بند منصوص عليه في العقد الموقع، تسترد المبلغ المخصص لذلك البند غير المسلّم. ويُكتب هذا الالتزام بوضوح في العقد قبل بدء العمل.">If a deliverable listed in the signed contract is not supplied, you receive a refund for that undelivered item. This commitment is written into the contract before work begins.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="aftercare" id="aftercare">
+      <div class="wrap aftercare-grid">
+        <div class="aftercare-copy" data-reveal><div class="section-label" data-en="After launch" data-ar="ما بعد الإطلاق">After launch</div><h2 data-en="Support continues after launch." data-ar="الدعم يستمر بعد الإطلاق.">Support continues after launch.</h2><p data-en="Your team should be able to manage day-to-day store activity. During the agreed support period, we will fix defects caused by the delivered software at no extra charge." data-ar="يجب أن يتمكن فريقك من إدارة المتجر يومياً. وخلال فترة الدعم المتفق عليها، نصلح دون تكلفة إضافية الأخطاء الناتجة عن البرنامج الذي قمنا بتسليمه.">Your team should be able to manage day-to-day store activity. During the agreed support period, we will fix defects caused by the delivered software at no extra charge.</p></div>
+        <div>
+          <div class="aftercare-features">
+            <article class="aftercare-feature" data-reveal><strong data-en="Developer-defect support" data-ar="دعم لأخطاء التطوير">Developer-defect support</strong><p data-en="If a fault is caused by the delivered code or implementation, it will be investigated and fixed at no additional charge during the support period stated in the contract. New features and changes are handled separately." data-ar="إذا كان العطل ناتجاً عن الكود أو التنفيذ الذي تم تسليمه، فسيتم فحصه وإصلاحه دون تكلفة إضافية خلال فترة الدعم المحددة في العقد. أما الميزات الجديدة والتعديلات فتُحسب بشكل منفصل.">If a fault is caused by the delivered code or implementation, it will be investigated and fixed at no additional charge during the support period stated in the contract. New features and changes are handled separately.</p></article>
+            <article class="aftercare-feature" data-reveal><strong data-en="Logs and error monitoring" data-ar="السجلات ومراقبة الأخطاء">Logs and error monitoring</strong><p data-en="The website can record technical errors and important events. When monitoring is included in the agreed setup, alerts can notify us about certain failures. These records help us trace what happened and investigate the cause. Monitoring can help us find problems sooner, but it cannot guarantee that every issue will be detected before a customer is affected." data-ar="يمكن للموقع تسجيل الأخطاء التقنية والأحداث المهمة. وعندما تكون المراقبة ضمن الإعداد المتفق عليه، يمكن أن تصلنا تنبيهات عند حدوث أعطال معينة. تساعدنا هذه السجلات على تتبع ما حدث وفهم السبب. وقد تساعدنا المراقبة على اكتشاف المشكلات مبكراً، لكنها لا تضمن اكتشاف كل مشكلة قبل تأثر أحد العملاء.">The website can record technical errors and important events. When monitoring is included in the agreed setup, alerts can notify us about certain failures. These records help us trace what happened and investigate the cause. Monitoring can help us find problems sooner, but it cannot guarantee that every issue will be detected before a customer is affected.</p></article>
+            <article class="aftercare-feature" data-reveal><strong data-en="Practical handover" data-ar="تسليم عملي وواضح">Practical handover</strong><p data-en="Your team receives the agreed access, a walkthrough of product and order management, and the documentation needed to handle routine store operations independently." data-ar="يحصل فريقك على بيانات الدخول المتفق عليها وشرح عملي لإدارة المنتجات والطلبات والتوثيق اللازم لتشغيل المتجر بشكل مستقل.">Your team receives the agreed access, a walkthrough of product and order management, and the documentation needed to handle routine store operations independently.</p></article>
+          </div>
+          <div class="timeline-note"><b data-en="Support period" data-ar="فترة الدعم">Support period</b><span data-en="The contract states the support period, how to report an issue, expected response times, and which monitoring and hosting responsibilities are included." data-ar="يوضح العقد مدة الدعم وطريقة الإبلاغ عن المشكلة والمدة المتوقعة للاستجابة ومسؤوليات المراقبة والاستضافة المشمولة.">The contract states the support period, how to report an issue, expected response times, and which monitoring and hosting responsibilities are included.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer"><strong>Amr Hendawy</strong><span data-en="Independent software developer · Cairo, Egypt" data-ar="مطور برمجيات مستقل · القاهرة، مصر">Independent software developer · Cairo, Egypt</span><span>© <span id="year">2026</span></span></div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const switcher = document.getElementById('langSwitch');
+      let current = 'en';
+      const setLanguage = (language) => {
+        current = language;
+        root.lang = language;
+        root.dir = language === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-en][data-ar]').forEach((element) => {
+          element.innerHTML = element.dataset[language];
+        });
+        switcher.textContent = language === 'en' ? 'العربية' : 'English';
+        switcher.setAttribute('aria-label', language === 'en' ? 'Switch to Arabic' : 'Switch to English');
+        document.title = language === 'en'
+          ? 'Amr Hendawy | Online stores for Egyptian clothing brands'
+          : 'عمرو هنداوي | متاجر إلكترونية لبراندات الملابس المصرية';
+      };
+      switcher.addEventListener('click', () => setLanguage(current === 'en' ? 'ar' : 'en'));
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const revealItems = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -25px 0px' });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
